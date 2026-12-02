@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { call, sentence } from './api.ts'
 
-export function useData<T>(url: string | null): {
+// refreshMs : recharge aussi à intervalle régulier, pour un écran qui reste affiché sans qu'on y touche.
+export function useData<T>(url: string | null, refreshMs?: number): {
   data: T | null
   error: string | null
   reload: () => Promise<void>
@@ -36,6 +37,12 @@ export function useData<T>(url: string | null): {
     window.addEventListener('focus', onFocus)
     return () => window.removeEventListener('focus', onFocus)
   }, [reload])
+
+  useEffect(() => {
+    if (refreshMs === undefined) return
+    const timer = window.setInterval(() => void reload(), refreshMs)
+    return () => window.clearInterval(timer)
+  }, [reload, refreshMs])
 
   return { data, error, reload }
 }
