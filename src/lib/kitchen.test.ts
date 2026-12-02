@@ -20,8 +20,14 @@ test('lineWarning: an allergen in the dish is severe, traces alone are not', () 
   })
 })
 
+test('absent allergy fields mean nothing to show', () => {
+  assert.equal(allergyLabel(undefined), null)
+  assert.equal(lineWarning({ id: 1, dish: 'Fondant', quantity: 1, note: null }), null)
+})
+
+// L'identifiant d'un ticket n'est pas son numéro d'envoi.
 function ticket(number: number, status: TicketStatus): Ticket {
-  return { id: number, number, table: 1, status, allergies: [], lines: [] }
+  return { id: number + 100, number, table: 1, status, lines: [] }
 }
 
 test('allergyLabel: nothing without allergy, singular for one, list for several', () => {
@@ -30,12 +36,15 @@ test('allergyLabel: nothing without allergy, singular for one, list for several'
   assert.equal(allergyLabel(['arachide', 'lait']), 'Allergies : arachide, lait')
 })
 
-test('three columns, in the order of the work; only the last has no action', () => {
+test('three columns, in the order of the work', () => {
   assert.deepEqual(
     COLUMNS.map((column) => [column.status, column.title]),
     [['todo', 'À faire'], ['in-progress', 'En cours'], ['ready', 'Prêt']],
   )
-  assert.deepEqual(COLUMNS.map((column) => column.action === null), [false, false, true])
+})
+
+test('three columns, each with its action', () => {
+  assert.deepEqual(COLUMNS.map((column) => column.action), ['Passer en cours', 'Marquer prêt', 'Marquer servi'])
 })
 
 test('inColumn keeps the tickets of one status, in the order received', () => {
