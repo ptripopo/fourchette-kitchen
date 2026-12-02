@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "@fontsource/patrick-hand";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -115,6 +116,37 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Écran cuisine : l'ardoise de la maquette, ses tickets et son jaune moutarde. */
+@theme {
+    --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+    --color-board-panel: #232f2b;
+    --color-board-line: rgb(255 255 255 / 0.24);
+    --color-mustard: #efb52f;
+    --color-mustard-foreground: #1c2622;
+    --color-ticket: #fdfcf7;
+    --color-ticket-foreground: #1f2421;
+    --color-ticket-note: #9a4a0c;
+    --color-allergy: #b42318;
+    --color-allergy-surface: #fde4e1;
+    --color-caution: #8a5300;
+}
+
+.dark {
+    --background: #1c2622;
+    --foreground: #f3eee2;
+    --card: #232f2b;
+    --border: rgb(255 255 255 / 0.24);
+}
+
+/* Bord supérieur dentelé, comme un bon arraché au carnet. */
+.ticket {
+    --tooth: 6px;
+    mask:
+        radial-gradient(circle at 50% 0, #0000 calc(var(--tooth) * 0.6), #000 calc(var(--tooth) * 0.6 + 0.5px))
+            top left / calc(var(--tooth) * 2) var(--tooth) repeat-x,
+        linear-gradient(#000 0 0) left var(--tooth) / 100% calc(100% - var(--tooth)) no-repeat;
 }
 
 @layer base {
